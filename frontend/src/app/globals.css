@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+/* AFTERTRACE — Signal Blue */
+@theme {
+  --color-bg: #f3f6fa;
+  --color-surface: #ffffff;
+  --color-surface-2: #e8eef5;
+  --color-border: #d5dfea;
+  --color-ink: #172b4d;
+  --color-muted: #64748b;
+  --color-primary: #2563eb;
+  --color-primary-hover: #1d4ed8;
+  --color-primary-soft: #eaf1fe;
+  --color-positive: #14b8a6;
+  --color-positive-ink: #0f766e; /* text-safe shade of the positive teal */
+  --color-positive-soft: #e6f7f5;
+  --color-warning: #d97706;
+  --color-warning-ink: #a35a04; /* text-safe shade of the warning amber */
+  --color-warning-soft: #fdf3e5;
+  --color-negative: #dc5252;
+  --color-negative-ink: #b42f2f; /* text-safe shade of the critical red */
+  --color-negative-soft: #fcecec;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --radius-ctl: 8px;
+  --radius-box: 10px;
+  --radius-badge: 4px;
+}
+
+html {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  font-feature-settings: "cv11", "ss01";
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Crisp, non-glowing focus indicator */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+.num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+/* Form controls */
+.ctl {
+  width: 100%;
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-ctl);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-size: 13.5px;
+}
+textarea.ctl {
+  height: auto;
+  min-height: 72px;
+  padding: 8px 10px;
+  line-height: 1.45;
+  resize: vertical;
+}
+.ctl:hover {
+  border-color: #b9c8d9;
+}
+.ctl:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 0;
+  border-color: var(--color-primary);
+}
+.ctl[aria-invalid="true"] {
+  border-color: var(--color-negative);
+}
+.ctl:disabled {
+  background: var(--color-surface-2);
+  color: var(--color-muted);
+  cursor: not-allowed;
+}
+select.ctl {
+  appearance: none;
+  padding-right: 28px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M3 4.5l3 3 3-3' fill='none' stroke='%2364748B' stroke-width='1.4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 9px center;
+}
+
+/* React Flow theming */
+.react-flow {
+  --xy-edge-stroke-default: #8aa0b8;
+  --xy-edge-stroke-selected-default: var(--color-primary);
+  --xy-handle-background-color-default: var(--color-surface);
+  --xy-handle-border-color-default: #8aa0b8;
+  --xy-controls-button-background-color-default: var(--color-surface);
+  --xy-controls-button-border-color-default: var(--color-border);
+  --xy-background-pattern-dots-color-default: #c9d5e3;
+  --xy-attribution-background-color-default: transparent;
+  font-family: var(--font-sans);
+}
+.react-flow__controls {
+  box-shadow: none !important;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.react-flow__handle {
+  width: 9px;
+  height: 9px;
+  border-width: 1.5px;
+}
+.react-flow__edge-textbg {
+  fill: var(--color-surface);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
