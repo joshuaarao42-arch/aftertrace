@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="420" viewBox="0 0 1280 420" role="img" aria-labelledby="t d">
+  <title id="t">AFTERTRACE</title>
+  <desc id="d">Explore possibilities before they happen. A decision branches into alternative futures, one of which crosses a warning threshold.</desc>
+  <style>
+    .sans{font-family:Inter,"Segoe UI",-apple-system,Helvetica,Arial,sans-serif}
+    .mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  </style>
+  <rect width="1280" height="420" rx="16" fill="#F3F6FA"/>
+  <rect x="0.5" y="0.5" width="1279" height="419" rx="15.5" fill="none" stroke="#D5DFEA"/>
+
+  <!-- dotted grid, like the editor canvas -->
+  <defs>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#D5DFEA"/></pattern>
+  </defs>
+  <rect x="640" y="24" width="616" height="372" rx="12" fill="url(#dots)"/>
+
+  <!-- left: identity -->
+  <g transform="translate(72 92)">
+    <rect width="64" height="64" rx="16" fill="#2563EB"/>
+    <path d="M12 32h16l9.3-13.3h13.3" fill="none" stroke="#fff" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M28 32l9.3 13.3h13.3" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="12" cy="32" r="4.3" fill="#fff"/>
+    <text x="88" y="45" class="sans" font-size="40" font-weight="700" letter-spacing="5" fill="#172B4D">AFTERTRACE</text>
+  </g>
+  <text x="72" y="214" class="sans" font-size="30" font-weight="600" fill="#172B4D">Explore possibilities</text>
+  <text x="72" y="254" class="sans" font-size="30" font-weight="600" fill="#2563EB">before they happen.</text>
+  <text x="72" y="300" class="sans" font-size="17" fill="#64748B">Model cause and effect. Simulate decisions.</text>
+  <text x="72" y="326" class="sans" font-size="17" fill="#64748B">Compare futures — deterministic, explainable, no fake odds.</text>
+
+  <g class="sans" font-size="13" font-weight="600">
+    <rect x="72" y="350" width="98" height="26" rx="4" fill="#E8EEF5"/><text x="121" y="368" text-anchor="middle" fill="#172B4D">Rule-based</text>
+    <rect x="180" y="350" width="112" height="26" rx="4" fill="#E8EEF5"/><text x="236" y="368" text-anchor="middle" fill="#172B4D">Deterministic</text>
+    <rect x="302" y="350" width="104" height="26" rx="4" fill="#E8EEF5"/><text x="354" y="368" text-anchor="middle" fill="#172B4D">Explainable</text>
+  </g>
+
+  <!-- right: a branching timeline -->
+  <g transform="translate(676 60)">
+    <!-- axes -->
+    <line x1="0" y1="290" x2="544" y2="290" stroke="#D5DFEA" stroke-width="1.5"/>
+    <g class="mono" font-size="11" fill="#64748B">
+      <text x="0" y="310">t0</text><text x="136" y="310">t4</text><text x="272" y="310">t8</text><text x="408" y="310">t12</text><text x="520" y="310">t16</text>
+    </g>
+
+    <!-- warning threshold -->
+    <line x1="0" y1="62" x2="544" y2="62" stroke="#D97706" stroke-width="1.5" stroke-dasharray="6 5"/>
+    <text x="4" y="52" class="sans" font-size="12" font-weight="600" fill="#A35A04">! Warning threshold</text>
+
+    <!-- assumption range band around branch B -->
+    <path d="M150 180 C 240 150, 330 120, 544 96 L 544 168 C 330 182, 240 196, 150 186 Z" fill="#D97706" fill-opacity=".10"/>
+
+    <!-- shared past -->
+    <path d="M0 238 C 50 226, 100 200, 150 184" fill="none" stroke="#172B4D" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- branch A: baseline, no decision -->
+    <path d="M150 184 C 250 160, 360 96, 470 58 S 530 40, 544 36" fill="none" stroke="#64748B" stroke-width="2.5" stroke-dasharray="7 6" stroke-linecap="round"/>
+    <circle cx="470" cy="58" r="7" fill="#DC5252" stroke="#fff" stroke-width="3"/>
+
+    <!-- branch B: with decision -->
+    <path d="M150 184 C 240 176, 330 156, 544 132" fill="none" stroke="#2563EB" stroke-width="3.5" stroke-linecap="round"/>
+    <circle cx="544" cy="132" r="7" fill="#14B8A6" stroke="#fff" stroke-width="3"/>
+
+    <!-- decision point -->
+    <circle cx="150" cy="184" r="12" fill="#fff" stroke="#2563EB" stroke-width="3"/>
+    <circle cx="150" cy="184" r="4.5" fill="#2563EB"/>
+
+    <!-- labels -->
+    <g class="sans" font-size="13">
+      <rect x="92" y="204" width="118" height="44" rx="8" fill="#fff" stroke="#D5DFEA"/>
+      <text x="104" y="222" font-size="10.5" font-weight="700" letter-spacing="1" fill="#2563EB">DECISION</text>
+      <text x="104" y="239" font-weight="600" fill="#172B4D">Restock weekly</text>
+
+      <rect x="322" y="6" width="166" height="26" rx="6" fill="#fff" stroke="#DC5252"/>
+      <text x="334" y="24" fill="#B42F2F" font-weight="600">! No decision: crosses</text>
+
+      <rect x="366" y="188" width="178" height="44" rx="8" fill="#fff" stroke="#14B8A6"/>
+      <text x="378" y="206" fill="#0F766E" font-weight="600">✓ Within thresholds</text>
+      <text x="378" y="223" class="mono" font-size="11.5" fill="#172B4D">cash +37.6% vs run 1</text>
+    </g>
+  </g>
+</svg>

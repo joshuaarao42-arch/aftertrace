@@ -1,161 +1,402 @@
-# AFTERTRACE
+<div align="center">
 
-**Explore possibilities before they happen.**
+<img src="docs/images/banner.svg" alt="AFTERTRACE: Explore possibilities before they happen" width="100%">
 
-AFTERTRACE is a consequence simulation platform. You describe a situation as variables and cause-and-effect relationships, choose decisions, and AFTERTRACE calculates step by step what follows from those assumptions. It shows the timeline, a consequence graph, threshold violations, explanations, and side-by-side comparisons of alternative branches, and it exports PDF reports.
+<br>
 
-The engine is deterministic and rule-based. Results show what follows from your assumptions; they are **not** predictions, and nothing is randomly generated. Uncertainty is shown as an *assumption range* (all estimates at their low or high bounds), never as a probability. See [docs/METHODOLOGY.md](docs/METHODOLOGY.md).
+<a href="https://aftertrace-black.vercel.app"><img alt="Live app" src="https://img.shields.io/badge/%E2%96%B6%20Try%20it%20live-aftertrace--black.vercel.app-2563EB?style=for-the-badge"></a>
 
-## Features
+<br><br>
 
-* **Scenario builder** with create, edit, duplicate and delete (with confirmation), version history with restore, live validation, and a conflict warning if a scenario was changed in another tab.
-* **Causal relationship editor** (React Flow) to add, connect, edit and delete variables and relationships, with polarity, strength and strength range, level/change mode, delays, conditions and descriptions. It flags cycles, missing references and self-references, and has an accessible list editor as an alternative to the graph.
-* **Decisions** that add, multiply or set values on a schedule. **Thresholds** (warning/critical) and **min/max constraints**.
-* **Branching**: branch a scenario without changing the original; families of branches are grouped, and you can compare their latest runs.
-* **Timeline explorer**: one chart per variable (no dual axes), each showing the no-decision baseline, the assumption band, threshold lines, decision markers and threshold-crossing markers, with a step inspector that shows exactly what changed each value, and a table view.
-* **Consequence graph**: decision → variable → outcome, with edge thickness by total effect, main paths highlighted, and node status shown as text and border (within / warning / critical). Its inspector shows previous and current values, applied rules, connections and explanations.
-* **Comparison** of 2–4 runs, which flags incompatible or differing assumptions first.
-* **Five templates**: Estudyante, Panimalay, Negosyo, Kalikupan and Proyekto.
-* **Dashboard** with only real data (empty states when there is none). **PDF reports** cover every section the specification lists.
-* **Accounts**: Argon2id password hashing, HttpOnly session cookies stored as HMAC hashes, CSRF header check, login throttling, server-side ownership checks, account deletion.
-* **Installable PWA**: manifest, icons, standalone display, service worker with an honest offline page (simulations need a connection).
+<img alt="Next.js 16" src="https://img.shields.io/badge/Next.js-16-172B4D?style=flat-square&logo=nextdotjs&logoColor=white">
+<img alt="React 19" src="https://img.shields.io/badge/React-19-2563EB?style=flat-square&logo=react&logoColor=white">
+<img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-5-2563EB?style=flat-square&logo=typescript&logoColor=white">
+<img alt="Tailwind CSS 4" src="https://img.shields.io/badge/Tailwind-4-14B8A6?style=flat-square&logo=tailwindcss&logoColor=white">
+<img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-0.168-14B8A6?style=flat-square&logo=fastapi&logoColor=white">
+<img alt="Python 3.12" src="https://img.shields.io/badge/Python-3.12-172B4D?style=flat-square&logo=python&logoColor=white">
+<img alt="PostgreSQL on Neon" src="https://img.shields.io/badge/PostgreSQL-Neon-2563EB?style=flat-square&logo=postgresql&logoColor=white">
+<br>
+<img alt="Frontend on Vercel" src="https://img.shields.io/badge/Frontend-Vercel-172B4D?style=flat-square&logo=vercel&logoColor=white">
+<img alt="API on Render" src="https://img.shields.io/badge/API-Render-172B4D?style=flat-square&logo=render&logoColor=white">
+<img alt="Backend tests: 47 passing" src="https://img.shields.io/badge/backend%20tests-47%20passing-14B8A6?style=flat-square&logo=pytest&logoColor=white">
+<img alt="E2E smoke: 9 checks" src="https://img.shields.io/badge/e2e%20smoke-9%20checks-14B8A6?style=flat-square&logo=playwright&logoColor=white">
+<img alt="Installable PWA" src="https://img.shields.io/badge/PWA-installable-D97706?style=flat-square&logo=pwa&logoColor=white">
 
-## Project structure
+<br><br>
 
+**[Features](#features)** · **[Screenshots](#screenshots)** · **[How it works](#how-it-works)** · **[Templates](#templates)** · **[Quick start](#quick-start)** · **[Deploy](#deploy)** · **[Docs](#docs)**
+
+</div>
+
+---
+
+## 🧭 What is AFTERTRACE?
+
+**AFTERTRACE is a consequence simulator for everyday decisions.** You describe a situation as *variables* and the *cause-and-effect relationships* between them. Then you switch decisions on and off and watch, step by step, what follows.
+
+> [!NOTE]
+> AFTERTRACE does **not** predict the future. It calculates what follows from *your* assumptions, so you can see them, question them and compare alternatives. Every number can be traced back to the rule that produced it. Nothing is random, and uncertainty is shown as an honest **assumption range**, never as a made-up probability.
+
+<table>
+<tr>
+<td width="33%" valign="top">
+
+### 🧩 Model
+Draw variables and arrows on a causal graph. Give each arrow a polarity, a strength, a delay or a condition: *"if fatigue > 80, output drops"*.
+
+</td>
+<td width="33%" valign="top">
+
+### ⚙️ Simulate
+Apply decisions on a schedule. The engine runs step by step, enforces limits, flags thresholds, and explains **why** every value changed.
+
+</td>
+<td width="33%" valign="top">
+
+### 🔀 Compare
+Branch a scenario, change one decision, run it again, and put both futures side by side. Differences in assumptions are flagged first.
+
+</td>
+</tr>
+</table>
+
+---
+
+<a id="screenshots"></a>
+
+## 📸 A quick tour
+
+All screenshots are from the live app, using the built-in **Negosyo (small store inventory)** template.
+
+### Timeline explorer
+One chart per variable (no confusing dual axes). Each chart shows the no-decision baseline (dashed), the assumption range (shaded), threshold lines and decision markers. Click any step to see exactly which rule moved each value.
+
+<img src="docs/images/timeline.png" alt="Timeline explorer showing inventory and cash charts with baseline, assumption band and threshold lines, plus a step inspector" width="100%">
+
+### Consequence graph
+Trace a decision through the system. Arrow thickness shows total effect, the main paths are highlighted in blue, and node borders show threshold status with an icon and text. Select any node to see its explanation.
+
+<img src="docs/images/consequence-graph.png" alt="Consequence graph from a restocking decision through inventory and profit to cash, with an inspector explaining the cash result" width="100%">
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+**🧩 Causal graph editor**<br>
+<sub>Drag to connect variables; edit polarity, strength, delay and conditions. Cycles and broken references are flagged live.</sub>
+<img src="docs/images/editor.png" alt="Causal relationship editor with variable inspector">
+
+</td>
+<td width="50%" valign="top">
+
+**🔀 Side-by-side comparison**<br>
+<sub>Two futures, one table: decisions, final values with ▲/▼ deltas, and which thresholds were crossed.</sub>
+<img src="docs/images/compare-timeline.png" alt="Comparison of two runs with outcome deltas, threshold matrix and overlaid timeline">
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+**🎛️ Decisions**<br>
+<sub>Add, multiply or set values from a start step, on a repeating schedule. Switch them on and off to build alternatives.</sub>
+<img src="docs/images/decisions.png" alt="Decisions tab with toggles and scheduled effects">
+
+</td>
+<td width="50%" valign="top">
+
+**💬 Plain-language explanations**<br>
+<sub>Every variable gets a written summary of what drove it, with ranked contributions.</sub>
+<img src="docs/images/explanations.png" alt="Explanations tab with ranked contribution bars">
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+**🏠 Dashboard**<br>
+<sub>Recent scenarios, runs and activity. Only real data, with honest empty states when there's none.</sub>
+<img src="docs/images/dashboard.png" alt="Dashboard with recent scenarios, simulation runs and activity">
+
+</td>
+<td width="50%" valign="top">
+
+**📱 Works on your phone**<br>
+<sub>Responsive down to 360 px, and installable as an app (PWA).</sub>
+<img src="docs/images/mobile.png" alt="Simulation results and timeline on a phone">
+
+</td>
+</tr>
+</table>
+
+---
+
+<a id="features"></a>
+
+## ✨ What you can do
+
+<details open>
+<summary><b>🧩 Build scenarios</b></summary>
+
+- Create, edit, **duplicate** and delete scenarios (with confirmation), or start from a template
+- **Version history** for every save, with one-click restore
+- **Live validation** as you type: errors block a run, warnings don't
+- Conflict protection: you're warned if the scenario changed in another tab
+- An accessible **list editor** alongside the visual graph
+
+</details>
+
+<details>
+<summary><b>🕸️ Map cause and effect</b></summary>
+
+- Variables are **stocks** (they accumulate, like cash) or **flows** (recalculated each step, like weekly sales)
+- Relationships have **polarity** (+/−), **strength** (with an optional low/high range), **level or change** mode, **delays**, and **conditions** that compare against a constant or another variable
+- **Min/max constraints**, with an event recorded every time a limit is applied
+- Validation catches same-step **cycles**, **self-references**, missing variables and out-of-range values
+
+</details>
+
+<details>
+<summary><b>⚙️ Simulate, deterministically</b></summary>
+
+- Decisions **add**, **multiply** or **set** values from a start step to an end step, optionally every *n* steps
+- **Warning and critical thresholds**, recording when each is crossed and when it recovers
+- Every run is compared automatically with a **no-decision baseline**
+- **Assumption ranges**: the model is rerun with all estimates at their low and at their high bounds
+- Every run stores a **frozen copy** of its inputs, so results stay reproducible after edits
+
+</details>
+
+<details>
+<summary><b>📊 Understand the results</b></summary>
+
+- **Timeline explorer** with a step inspector and a **table view** of every value
+- **Consequence graph** from decision to variable to outcome, with a node inspector
+- **Explanations** with ranked drivers, and a filterable **event log**
+- **PDF report** with starting conditions, decisions, assumptions, methodology, relationships, timeline charts, results, threshold violations, explanations and limitations
+
+</details>
+
+<details>
+<summary><b>🔐 Accounts and security</b></summary>
+
+- Passwords hashed with **Argon2id** and never stored in plain text
+- **HttpOnly, Secure, SameSite** session cookies; the database stores only an HMAC of each token
+- **CSRF** header check on every write, **CORS** allow-list, and **login throttling** per IP + email and per email
+- **Server-side ownership checks** on every scenario and run (other users' data returns 404)
+- Changing your password signs out your other sessions, and you can delete your account permanently
+
+</details>
+
+---
+
+<a id="how-it-works"></a>
+
+## 🧠 How the engine thinks
+
+Each time step follows the same transparent order. There are no hidden weights and no randomness.
+
+```mermaid
+flowchart LR
+    S0([Step t−1 values]):::past --> A[Stocks carry over<br/>flows reset to baseline]:::step
+    A --> B[Apply relationships<br/>in dependency order]:::step
+    B --> C[Apply scheduled<br/>decisions]:::decision
+    C --> D[Hold within<br/>min / max]:::warn
+    D --> E[Check thresholds<br/>record events]:::warn
+    E --> S1([Step t values]):::ok
+    S1 -. next step .-> A
+
+    classDef past fill:#E8EEF5,stroke:#D5DFEA,color:#172B4D
+    classDef step fill:#FFFFFF,stroke:#2563EB,color:#172B4D
+    classDef decision fill:#2563EB,stroke:#2563EB,color:#FFFFFF
+    classDef warn fill:#FFF7ED,stroke:#D97706,color:#172B4D
+    classDef ok fill:#F0FDFA,stroke:#14B8A6,color:#172B4D
 ```
-aftertrace/
-├── backend/                 FastAPI + SQLAlchemy + Alembic (Python 3.12)
-│   ├── app/
-│   │   ├── engine/          validate.py, simulate.py: the deterministic engine
-│   │   ├── routers/         auth, scenarios, runs/compare/dashboard, templates
-│   │   ├── services/        scenario persistence, runs, comparison, PDF report
-│   │   ├── schemas/         Pydantic models (scenario definition, API inputs)
-│   │   ├── fonts/           DejaVu fonts for the PDF (₱ support), with licence
-│   │   ├── templates_data.py  the five templates
-│   │   ├── models.py, db.py, config.py, security.py, deps.py, main.py
-│   ├── alembic/versions/0001_initial_schema.py
-│   ├── tests/               pytest: engine + API (46 tests)
-│   ├── requirements.txt, requirements-dev.txt, Dockerfile, Procfile, .env.example
-├── frontend/                Next.js 16 (App Router) + React 19 + Tailwind 4
-│   ├── src/app/             pages: landing, auth, (app)/dashboard, scenarios, templates,
-│   │                        simulations, compare, reports, settings, offline, manifest
-│   ├── src/components/      UI kit, header, editor/ (graph + forms), results/ (timeline, graph)
-│   ├── src/lib/             API client, types, formatting, hooks
-│   ├── public/              icons, service worker
-│   ├── e2e/smoke.mjs        browser smoke test
-│   ├── vercel.json, .env.example
-├── docs/                    API.md, openapi.json, METHODOLOGY.md
-└── render.yaml              Render blueprint for the backend
+
+Every amount added in each stage is recorded, which is what powers the step inspector, the consequence graph and the written explanations. Full details are in **[docs/METHODOLOGY.md](docs/METHODOLOGY.md)**.
+
+### Architecture
+
+```mermaid
+flowchart LR
+    U([🧑 Browser / installed PWA]):::user -->|HTTPS| V[Next.js 16 on Vercel<br/>UI · /api rewrite]:::front
+    V -->|/api/* proxied<br/>first-party cookie| R[FastAPI on Render<br/>engine · auth · PDF]:::back
+    R -->|SQLAlchemy + Alembic| N[(PostgreSQL on Neon)]:::db
+
+    classDef user fill:#E8EEF5,stroke:#D5DFEA,color:#172B4D
+    classDef front fill:#FFFFFF,stroke:#2563EB,color:#172B4D
+    classDef back fill:#2563EB,stroke:#2563EB,color:#FFFFFF
+    classDef db fill:#F0FDFA,stroke:#14B8A6,color:#172B4D
 ```
 
-## Stack
+The browser only ever talks to the Next.js app. `/api/*` is proxied to the backend, so the session cookie is first-party and JavaScript never sees it. The database URL and secrets live only on the backend host.
 
-| Layer | Technology |
-|---|---|
-| Frontend | Next.js 16.5, React 19.3, TypeScript, Tailwind CSS 4.3, @xyflow/react 13, Recharts 3, framer-motion |
-| Backend | Python 3.12, FastAPI 0.168, SQLAlchemy 2.1, Alembic 1.20, Pydantic 2, argon2-cffi, ReportLab 5 |
-| Database | PostgreSQL (Neon) in production; SQLite for local development and tests |
-| Hosting | Frontend on Vercel; backend on any Python/Docker host (Render blueprint included). The backend is not designed to run on Vercel. |
+---
 
-## How the pieces connect
+<a id="templates"></a>
 
-The browser only talks to the Next.js app. `next.config.ts` rewrites `/api/*` to `${BACKEND_URL}/api/*`, so the session cookie is first-party on the Vercel domain and JavaScript never sees it. The database URL and session secret live only on the backend host.
+## 🌏 Five starter worlds
 
-## Environment variables
+Each template is a complete, validated model with documented assumptions. Use one, then change anything.
 
-| Variable | Where | Required | Notes |
-|---|---|---|---|
-| `BACKEND_URL` | **Vercel** (frontend) | yes on Vercel | Public URL of the backend, e.g. `https://aftertrace-api.onrender.com`. The build fails on Vercel if it's missing. |
-| `ENVIRONMENT` | backend host | yes | `production` in production. This enforces Postgres, a strong secret and Secure cookies, and hides `/api/docs`. |
-| `DATABASE_URL` | backend host | yes | Neon pooled connection string with `sslmode=require`. |
-| `SESSION_SECRET` | backend host | yes | ≥ 32 random characters: `python -c "import secrets; print(secrets.token_urlsafe(48))"` |
-| `CORS_ORIGINS` | backend host | recommended | Your Vercel URL(s), comma-separated. |
-| `SESSION_TTL_DAYS`, `COOKIE_SECURE`, `COOKIE_DOMAIN`, `COOKIE_SAMESITE`, `LOGIN_RATE_LIMIT`, `DB_POOL_SIZE`, `DB_MAX_OVERFLOW` | backend host | optional | See `backend/.env.example`. |
+| | Template | Horizon | What it explores |
+|:-:|---|:-:|---|
+| 🎓 | **Estudyante**: Student Workload | 10 weeks | Study hours, deadlines, rest and other commitments vs. **course completion** and **fatigue** |
+| 🏠 | **Panimalay**: Household Budget | 12 months | Spending and saving choices vs. **cash**, **savings** and an **emergency fund** (₱) |
+| 🏪 | **Negosyo**: Small Store Inventory | 16 weeks | Restocking and purchasing policy vs. **stock levels**, **lost sales** and **cash** |
+| ♻️ | **Kalikupan**: Community Waste | 18 months | Recycling, collection capacity and generation vs. **uncollected waste** and **landfill use** |
+| 📋 | **Proyekto**: Project Deadline | 20 weeks | Team size, blockers, scope and deadlines vs. **progress**, **delay** and **crunch** |
 
-Templates: [`backend/.env.example`](backend/.env.example) and [`frontend/.env.example`](frontend/.env.example). Neither contains real credentials, and `.env` files are git-ignored.
+<sub>Template coefficients are illustrative assumptions, not measured data, and each template says so in its notes.</sub>
 
-## Local installation
+---
 
-Requirements: Python 3.12, Node.js 20+ (tested with Node 24).
+## 🎨 Design: Signal Blue
+
+A calm, light interface: thin 1 px borders, 8–10 px radii, Inter for text and JetBrains Mono for numbers. No glows, gradients or glassmorphism.
+
+<img src="docs/images/palette.svg" alt="Signal Blue colour palette" width="100%">
+
+Charts follow accessibility rules: one axis per chart, a legend and direct labels, a table view, and status colours reserved for status only.
+
+---
+
+<a id="quick-start"></a>
+
+## 🚀 Run it locally
+
+> **Needs:** Python 3.12 · Node.js 20+ (tested on Node 24)
 
 ```bash
-# Backend
+# 1️⃣  Backend: FastAPI on http://127.0.0.1:8000
 cd backend
 python -m venv .venv
-# Windows: .venv\Scripts\activate    macOS/Linux: source .venv/bin/activate
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements-dev.txt
-cp .env.example .env              # defaults use a local SQLite file
+cp .env.example .env             # defaults to a local SQLite file
 alembic upgrade head
 uvicorn app.main:app --reload --port 8000
-
-# Frontend (second terminal)
-cd frontend
-npm install
-cp .env.example .env.local        # BACKEND_URL=http://127.0.0.1:8000
-npm run dev                       # http://localhost:3000
 ```
 
-The service worker registers only in production builds (`npm run build && npm run start`).
+```bash
+# 2️⃣  Frontend: Next.js on http://localhost:3000 (second terminal)
+cd frontend
+npm install
+cp .env.example .env.local       # BACKEND_URL=http://127.0.0.1:8000
+npm run dev
+```
 
-## Tests
+Open **http://localhost:3000**, create an account and pick a template. 🎉
+
+<details>
+<summary><b>🧪 Running the tests</b></summary>
 
 ```bash
-cd backend && python -m pytest -q                 # engine + API tests
-# Optionally against Postgres: DATABASE_URL=postgresql://… python -m pytest -q
+# Backend: 47 engine + API tests (SQLite by default)
+cd backend && python -m pytest -q
+# …or against Postgres
+DATABASE_URL=postgresql://user:pass@host/db python -m pytest -q
 
-cd frontend
-npm run lint && npm run typecheck && npm run build
-# Browser smoke test (needs backend + `npm run start` running, and Chrome/Edge):
+# Frontend: lint, types, production build
+cd frontend && npm run lint && npm run typecheck && npm run build
+
+# Browser smoke test (9 checks): needs the backend and `npm run start` running,
+# plus Chrome or Edge
 BROWSER_PATH="/path/to/chrome" npm run test:e2e
 ```
 
-## Database setup (Neon)
+</details>
 
-1. Create a Neon project and database (for example `aftertrace`).
-2. Copy the **pooled** connection string (it contains `-pooler`) and keep `?sslmode=require`.
-3. Set it as `DATABASE_URL` on the backend host. `postgres://` and `postgresql://` URLs are converted to the psycopg 3 driver automatically.
-4. Run migrations with `alembic upgrade head`. The Render, Docker and Procfile start commands already do this on every deploy.
+---
 
-## Deploying
+<a id="deploy"></a>
 
-### Backend (Render, using the included `render.yaml`)
+## ☁️ Deploy your own
 
-1. Push the repository to GitHub.
-2. In Render, choose **New → Blueprint** and select the repository. It creates `aftertrace-api` with root `backend/`, health check `/api/health`, and a generated `SESSION_SECRET`.
-3. Enter `DATABASE_URL` (Neon) and `CORS_ORIGINS` (your Vercel URL) when prompted.
-4. After deploy, `https://<your-service>.onrender.com/api/health` should return `{"status":"ok","database":true}`.
+| Piece | Host | Notes |
+|---|---|---|
+| 🗄️ Database | **[Neon](https://neon.tech)** | Copy the **pooled** connection string and keep `sslmode=require` |
+| ⚙️ API | **[Render](https://render.com)** | `render.yaml` blueprint included (also `Dockerfile` and `Procfile`). Migrations run on every start |
+| 🖥️ Frontend | **[Vercel](https://vercel.com)** | Set Root Directory to `frontend` and add `BACKEND_URL` |
 
-Other hosts: use `backend/Dockerfile` (Fly.io, Railway, Cloud Run…) or `backend/Procfile`. Any host works if it runs Python 3.12 as a long-lived process, sets the variables above, and runs `alembic upgrade head` before starting.
+<details>
+<summary><b>Step by step</b></summary>
 
-### Frontend (Vercel)
+1. **Neon:** create a project and database, then copy the pooled connection string.
+2. **Render:** choose **New → Blueprint** and select this repo. It creates `aftertrace-api` (root `backend/`, health check `/api/health`) and generates `SESSION_SECRET`. When asked, enter `DATABASE_URL` and `CORS_ORIGINS`.
+3. Check that `https://<your-service>.onrender.com/api/health` returns `{"status":"ok","database":true}`.
+4. **Vercel:** import the repo, set **Root Directory** to `frontend`, and add `BACKEND_URL` = your Render URL. The build fails on purpose if it's missing.
+5. Add your Vercel domain to `CORS_ORIGINS` on Render.
 
-1. Import the repository in Vercel and set **Root Directory** to `frontend` (framework: Next.js).
-2. Add `BACKEND_URL` = your backend's public URL (Production and Preview).
-3. Deploy. Then add the Vercel domain to the backend's `CORS_ORIGINS`.
+</details>
 
-## Uploading to GitHub
+<details>
+<summary><b>🔑 Environment variables</b></summary>
 
-```bash
-cd aftertrace
-git init
-git add .
-git status          # check that no .env, *.db, .venv or node_modules appear
-git commit -m "Initial AFTERTRACE commit"
-git branch -M main
-git remote add origin https://github.com/<you>/aftertrace.git
-git push -u origin main
+| Variable | Where | Required | Notes |
+|---|---|:-:|---|
+| `BACKEND_URL` | **Vercel** | ✅ | Public backend URL, e.g. `https://aftertrace-api.onrender.com` |
+| `ENVIRONMENT` | backend | ✅ | `production` enforces Postgres, a strong secret and Secure cookies, and hides `/api/docs` |
+| `DATABASE_URL` | backend | ✅ | Neon pooled URL with `sslmode=require` (`postgres://` is converted automatically) |
+| `SESSION_SECRET` | backend | ✅ | ≥ 32 random characters: `python -c "import secrets; print(secrets.token_urlsafe(48))"` |
+| `CORS_ORIGINS` | backend | ⭐ | Your Vercel URL(s), comma-separated |
+| `SESSION_TTL_DAYS` · `COOKIE_*` · `LOGIN_RATE_LIMIT` · `DB_POOL_SIZE` · `DB_MAX_OVERFLOW` | backend | – | See [`backend/.env.example`](backend/.env.example) |
+
+The templates are [`backend/.env.example`](backend/.env.example) and [`frontend/.env.example`](frontend/.env.example). Neither contains real credentials, and `.env` files are git-ignored.
+
+</details>
+
+---
+
+## 🗂️ Project structure
+
+```
+aftertrace/
+├── 🐍 backend/                FastAPI · SQLAlchemy · Alembic
+│   ├── app/engine/            validate.py + simulate.py: the deterministic engine
+│   ├── app/routers/           auth · scenarios · runs/compare/dashboard · templates
+│   ├── app/services/          persistence · runs · comparison · PDF report
+│   ├── app/templates_data.py  the five starter templates
+│   ├── alembic/               database migrations
+│   └── tests/                 47 pytest tests
+├── ⚛️ frontend/               Next.js 16 · React 19 · Tailwind 4
+│   ├── src/app/               pages (dashboard, scenarios, simulations, compare, …)
+│   ├── src/components/        UI kit · editor/ (graph + forms) · results/ (timeline, graph)
+│   ├── public/                icons + service worker
+│   └── e2e/smoke.mjs          browser smoke test
+├── 📚 docs/                   API.md · openapi.json · METHODOLOGY.md · images/
+└── ☁️ render.yaml             Render blueprint
 ```
 
-## Security notes
+---
 
-* Passwords are hashed with Argon2id and rehashed automatically if the parameters change. Plaintext is never stored or logged.
-* Session tokens are 256-bit random values. The database stores only HMAC-SHA256(token, `SESSION_SECRET`). Cookies are HttpOnly and SameSite=Lax, Secure in production, and changing the password revokes other sessions.
-* Mutating requests require the `X-AfterTrace-Client` header (CSRF). CORS is limited to `CORS_ORIGINS`. Every scenario and run query is filtered by owner.
-* Responses send `X-Content-Type-Options`, `Referrer-Policy` and `X-Frame-Options` headers, and API responses are not cached.
+<a id="docs"></a>
 
-## Known limitations
+## 📚 Documentation
 
-* Login throttling is in-memory per backend process. If you run several instances, move it to a shared store such as Redis.
-* Only light mode is implemented (dark mode was optional and is not included).
-* Offline, the PWA shows an offline page and cached static assets. Editing and simulation need a connection.
-* Template coefficients are illustrative assumptions, not calibrated data.
+| | |
+|---|---|
+| 🧠 **[Methodology](docs/METHODOLOGY.md)** | Calculation order, baseline, assumption ranges, validation rules, limitations |
+| 🔌 **[API reference](docs/API.md)** | Every endpoint, with auth, CSRF and error conventions |
+| 📄 **[OpenAPI schema](docs/openapi.json)** | Machine-readable schema exported from the app |
+
+---
+
+## ⚠️ Known limitations
+
+- 🧮 The model is **linear within each condition**: real systems can saturate or behave non-linearly.
+- 🎲 Assumption ranges show what happens with **all estimates at their bounds together**. They aren't probabilities, and real outcomes can fall outside them.
+- 🌙 **Light mode only**, for now.
+- 📴 Offline, the PWA shows an offline page; simulations need a connection.
+- 🧊 On Render's free plan the API **sleeps when idle**, so the first request can take 30–60 s.
+- 🔒 Login throttling is in-memory per backend instance; use a shared store such as Redis if you scale out.
+
+<div align="center">
+
+<br>
+
+<img src="frontend/public/icons/icon.svg" width="40" alt="AFTERTRACE logo">
+
+**AFTERTRACE** · *Explore possibilities before they happen.*
+
+</div>
